@@ -1,0 +1,10 @@
+vendor/
+node_modules/
+.DS_Store
+.idea/
+.vscode/
+*.log
+.env
+.env.local
+.phpunit.result.cache
+composer.phar
