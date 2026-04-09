@@ -1,0 +1,18 @@
+<?php
+
+$envFile = dirname(__DIR__) . '/.env';
+
+if (!file_exists($envFile)) {
+    throw new RuntimeException('.env file not found.');
+}
+
+foreach (file($envFile, FILE_IGNORE_NEW_LINES | FILE_SKIP_EMPTY_LINES) as $line) {
+    if (str_starts_with(trim($line), '#')) {
+        continue;
+    }
+    [$key, $value] = explode('=', $line, 2);
+    $key   = trim($key);
+    $value = trim($value);
+    $_ENV[$key] = $value;
+    putenv("$key=$value");
+}
