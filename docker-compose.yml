@@ -46,8 +46,8 @@ services:
     environment:
       MYSQL_DATABASE: db_name
       MYSQL_ROOT_PASSWORD: root
-      MYSQL_USER: user
-      MYSQL_PASSWORD: password
+      MYSQL_USER: env(MYSQL_USER)
+      MYSQL_PASSWORD: env(MYSQL_PASSWORD)
 
 networks:
   setup-network:
