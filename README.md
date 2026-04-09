@@ -1,4 +1,4 @@
-# SETUP PHP
+# Imersão PHP
 
 Uma base de aplicação limpa (sem frameworks), para estudos em PHP Orientado a objetos.
 
@@ -33,11 +33,29 @@ Acesse o http://localhost:8080
 
 Dentro da pasta `public` existe um arquivo `index.php`, altere-o, salve e dê um F5 lá no navegaro <http://localhost:8080>
 
-## Para entrar no banco de dados
+## Configuração do Banco de Dados
+
+As variáveis de ambiente podem ser configuradas no arquivo `.env`. Veja o exemplo em `.env.example`.
+
+| Variável | Padrão |
+|----------|--------|
+| DB_HOST | localhost |
+| DB_NAME | db_name |
+| DB_USER | root |
+| DB_PASSWORD | (vazio) |
+
+### Para entrar no banco de dados
+
 `docker compose exec mysql bash`
 
 O usuario do banco é `user` e a senha é `password`
 
-> Basta  logar no mysql: `mysql -u user -ppassword`;
+> Basta logar no mysql: `mysql -u user -ppassword`;
 
 Agora é só copiar o conteudo do arquivo [db.sql](db.sql), dá um enter e tá pronto o sorvetinho.
+
+## Monitoramento
+
+O MySQL está configurado com `slow_query_log` para registrar consultas lentas (>2s) em produção.
+
+Log: `/var/log/mysql/slow.log`
